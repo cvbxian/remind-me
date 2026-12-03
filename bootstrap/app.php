@@ -11,7 +11,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\EnsureAdmin::class,
+        ]);
+
+        // Every web request gets a request identifier for the logs.
+        $middleware->web(append: [
+            \App\Http\Middleware\AssignRequestId::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
